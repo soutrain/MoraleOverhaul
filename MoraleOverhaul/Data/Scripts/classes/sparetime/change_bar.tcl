@@ -896,9 +896,12 @@ $end
 
 $start
 $replace
-			if {[dist_between this $current_worker]>10} {return {"prod_goworkdummy 0"}}
+			if {[dist_between this $current_worker]>10} {
+				lappend rlst "prod_goworkdummy 0"
 $with
-			if {[dist_between this $current_worker]>10} {catch {call_method this mo12_bar_trace CHIEF_APPROACH $current_worker [list distance [dist_between this $current_worker]]};return {"prod_goworkdummy 0"}}
+			if {[dist_between this $current_worker]>10} {
+				catch {call_method this mo12_bar_trace CHIEF_APPROACH $current_worker [list distance [dist_between this $current_worker]]}
+				lappend rlst "prod_goworkdummy 0"
 $end
 
 $start

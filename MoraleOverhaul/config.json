@@ -1,0 +1,62 @@
+{
+    "version": "1.0",
+    "modManagerVersion": ">=1.5",
+    "author": "Soutrain",
+    "name": {
+        "en": "MoralOverhaul",
+        "de": "MoralOverhaul"
+    },
+    "description": {
+        "en": "Rebalanced morale and leisure, improved entertainment and a standalone Bar scheduler without RevisedPlanner.",
+        "de": "Neue Moral- und Freizeitbalance, verbesserte Unterhaltung und eigenstaendiger Barplaner ohne RevisedPlanner."
+    },
+    "links": {},
+    "dependencies": [
+        {
+            "id": "BugFix",
+            "version": ">=1.6"
+        }
+    ],
+    "incompatibilities": [
+        {
+            "id": "RevisedPlanner",
+            "type": "error",
+            "reason": {
+                "en": "This mod already contains (and changes) the code of RevisedPlanner 0.2. Use it instead of RevisedPlanner.",
+                "de": "Diese Mod enthaelt (und veraendert) bereits den Code von RevisedPlanner 0.2. Statt RevisedPlanner verwenden."
+            }
+        },
+        {
+            "id": "RevisedMorale",
+            "type": "error",
+            "reason": {
+                "en": "RevisedMorale is an alternative version of this mod by the same author. Use only one of them.",
+                "de": "RevisedMorale ist eine alternative Version dieser Mod vom selben Autor. Nur eine von beiden verwenden."
+            }
+        },
+        {
+            "id": "MoralOverhaul_1.0",
+            "type": "error",
+            "reason": {
+                "en": "Old version of MoraleOverhaul or RevisedMorale (directory with version number). Remove it.",
+                "de": "Alte Version von MoraleOverhaul oder RevisedMorale (Ordner mit Versionsnummer). Bitte entfernen."
+            }
+        },
+        {
+            "id": "RevisedMorale_1.0",
+            "type": "error",
+            "reason": {
+                "en": "Old version of MoraleOverhaul or RevisedMorale (directory with version number). Remove it.",
+                "de": "Alte Version von MoraleOverhaul oder RevisedMorale (Ordner mit Versionsnummer). Bitte entfernen."
+            }
+        }
+    ],
+    "messages": [
+        {
+            "content": {
+                "en": "MoralOverhaul 1.0: Back up saves. Use BugFix; disable RevisedPlanner and RevisedMorale. Compatibility with all existing saves has not been verified.",
+                "de": "MoralOverhaul 1.0: Spielstaende sichern. BugFix verwenden; RevisedPlanner und RevisedMorale deaktivieren. Kompatibilitaet mit allen bestehenden Spielstaenden nicht bestaetigt."
+            }
+        }
+    ]
+}
