@@ -1,0 +1,239 @@
+﻿MoralOverhaul 1.0 – PLAYER CHANGE LOG
+30 November 2026
+English
+
+Cumulative release notes for MoralOverhaul 1.0, the standalone alternative to RevisedMorale. All seconds refer to game time.
+
+BUGFIXES
+------------------------------------------------------------
+[Bugfix] Restored native production and transport without RevisedPlanner
+  The remaining global RevisedPlanner infrastructure has been removed. Native production, energy use and transport remain in control outside operating bars.
+
+[Bugfix] Morale losses at high civilisation levels
+  Excessive morale losses caused by inconsistent civilisation requirements were corrected, making advanced settlements more playable.
+
+[Bugfix] Repeated meals and stale food icons
+  Unnecessary repeated food searches by already satiated gnomes were prevented; stale food-related task icons were cleared.
+
+[Bugfix] Beer supply to operating bars
+  A material-release inconsistency that prevented beer deliveries to an operating bar was corrected.
+
+[Bugfix] Transport equipment and storage
+  Blocked transport equipment after a gnome’s death and invisible stored wheelbarrows were corrected. Storage reservations and unreachable collection tasks were handled more reliably.
+
+[Bugfix] Living-room reservations and activity completion
+  Valid seats, seat changes and actual living-room activities were recognised correctly. Interrupted visits no longer released unrelated reservations.
+
+[Bugfix] Bath arrival and movement callbacks
+  Valid bath approaches were no longer mistaken for failures. Reservations and cleaning actions were handled correctly after arrival or interruption.
+
+[Bugfix] Conversation groups no longer disband unnecessarily
+  When one gnome left a group conversation, the other participants could continue talking instead of all being forced to stop.
+
+[Bugfix] Disco dance decisions and position management
+  The presence of a disc jockey no longer reduced the chance of dancing. Dance and leaning positions were reserved and released more reliably.
+
+[Bugfix] Bowling lane and spectator handling
+  Invalid lane reservations and abandoned player positions were cleaned up without displacing valid guests.
+
+[Bugfix] Gym station handling
+  Incorrect station indices and stranded exercise reservations were corrected; completed exercise sequences were counted.
+
+[Bugfix] Brothel visibility after a closed-bed visit
+  Gnomes hidden by a closed brothel bed were made visible again after completion or interruption, even when the ordinary cleanup path was skipped.
+
+[Bugfix] Bar and theater reservations
+  Stale guest assignments, unavailable seats, missing performers and interrupted arrivals were handled more reliably.
+
+[Bugfix] Stable bartender assignment and normal work priorities
+  Suitable bartenders are rated before checking their idle time. This prevents unnecessary staff switching without permanently binding workers to an empty bar; other work can be assigned between rounds.
+
+[Bugfix] Reliable beer delivery to guests
+  Serving checks the intended guest and seat so that a replacement guest does not receive the wrong beer. The animation freeze introduced during development was corrected.
+
+[Bugfix] Optional diagnostic output
+  Legacy bar diagnostics no longer create a log when diagnostics are disabled.
+
+NEW FEATURES
+------------------------------------------------------------
+[New Feature] Entertainment variety
+  Variety was measured across the last six successful visits to the five entertainment building types. Favourite types counted more, and civilisation requirements increased gradually.
+
+[New Feature] Protection for newly adult gnomes
+  Newly adult gnomes received temporary protection against morale penalties while building up their leisure and food histories.
+
+[New Feature] Flexible basic leisure schedule
+  Conversations, living rooms and baths were prioritised before entertainment in a variable order when available. Repeated unsuccessful attempts no longer blocked leisure indefinitely.
+
+[New Feature] First conversation time limit
+  The first actual conversation of each leisure shift was limited to about 30 game seconds. Later conversations remained unrestricted.
+
+[New Feature] Standalone local bar scheduler
+  Bars have their own work and beer-delivery scheduler without depending on RevisedPlanner or replacing native work assignment elsewhere. The beer replenishment threshold is unchanged.
+
+[New Feature] Completion of food, beer and theater reactions
+  Gnomes finish acquired meals and audience reactions (nine animations per show). Beer visits are protected from selection for a concrete serving round through preparation, delivery and all three drinking animations. Ordinary waiting is not protected; genuine emergencies still take priority.
+
+[New Feature] Four protected disco dance cycles
+  After dancing actually began, gnomes completed at least four dance cycles unless an emergency occurred or the building became unusable. Up to six remained possible.
+
+[New Feature] Protected sleep and emergency food priority
+  Sleeping gnomes were normally allowed to recover to at least 60 wakefulness points during leisure, but critical hunger and medical emergencies could interrupt sleep. They woke normally at leisure end.
+
+IMPROVEMENTS / IMPROVED LOGIC AND BALANCING
+------------------------------------------------------------
+[Improvement] Improved balancing of favourite activities and skills
+  Favourite entertainment depended on weighted skills rather than the highest skill alone. Maximum stoneworking experience was reduced to 85 points.
+
+[Improvement] Improved morale balancing
+  Food, sleep, living-room, bath and entertainment requirements and morale gains were rebalanced, especially for advanced settlements.
+
+[Improvement] Improved living-room and bath quality balancing
+  Living-room quality declined with prolonged non-use, and bath quality depended on dirt after a grace period instead of immediately punishing minor dirt.
+
+[Improvement] Improved bath queues and cleaning
+  All three bath types received nearby varied waiting positions, orderly admission and a second cleaning action when needed.
+
+[Improvement] Improved bar ordering and serving logic
+  Bars coordinated groups of up to four guests, grouped orders and serving more efficiently, and used the bartender’s service experience.
+
+[Improvement] No second beer at 90 percent morale or above
+  After the first beer, gnomes with at least 90 percent morale stop placing further beer orders. The first beer and existing orders remain unaffected; group serving no longer waits for these unnecessary orders.
+
+[Improvement] Improved theater waiting and attendance
+  Theater visitors could take available seats directly, and waited up to about 60 seconds for a missing performance. Staffing remained the player’s responsibility.
+
+[Improvement] Improved sleep entry logic
+  Gnomes with more than 92 wakefulness points no longer started a new visit to a sleeping place. Already sleeping gnomes could still recover fully.
+
+INSTALLATION AND COMPATIBILITY
+- Back up your saves. Replace the old MoralOverhaul installation in ModManager, even if it is also labelled 1.0. Do not enable RevisedMorale or RevisedPlanner alongside it.
+- Keep BugFix enabled. ProductionStatistics is separate. MoralOverhaul does not require previous use of RevisedPlanner.
+- A new game is recommended for a clean baseline. Migration of arbitrary existing vanilla or modded saves, including old bars, has not been fully verified.
+
+OPTIONAL DEVELOPMENT DIAGNOSTICS
+- Off by default. To enable file output, create an empty MoralOverhaul_DIAGNOSTICS_ON.txt in the game directory or its Data folder. Remove both copies to disable it. The log is MoralOverhaul_1.0_DIAG.txt; archive or delete old logs before a test.
+
+CREDITS
+Author: Soutrain. Based on RevisedPlanner v0.2 by Salibantes. Credit to the DigglesMods community for BugFix and earlier fixes. Original GNU GPL v3 licence retained. ProductionStatistics is a separate project.
+
+==============================================================================
+
+MoralOverhaul 1.0 – ÄNDERUNGSPROTOKOLL FÜR SPIELER
+30. November 2026
+Deutsch
+
+Kumulative Veröffentlichungshinweise zu MoralOverhaul 1.0, der eigenständigen Alternative zu RevisedMorale. Alle Sekundenangaben beziehen sich auf Spielzeit.
+
+BUGFIXES – FEHLERKORREKTUREN
+------------------------------------------------------------
+[Bugfix] Originale Produktions- und Transportsteuerung ohne RevisedPlanner
+  Die verbleibende globale RevisedPlanner-Infrastruktur wurde entfernt. Außerhalb betriebener Bars bleiben Produktion, Energieverbrauch und Transport unter Originalsteuerung.
+
+[Bugfix] Moralverluste bei hoher Zivilisationsstufe
+  Überhöhte Moralverluste aufgrund widersprüchlicher Zivilisationsanforderungen wurden korrigiert. Fortgeschrittene Siedlungen wurden dadurch besser spielbar.
+
+[Bugfix] Wiederholte Mahlzeiten und hängenbleibende Essenssymbole
+  Unnötige erneute Nahrungssuchen bereits gesättigter Zwerge wurden verhindert; hängenbleibende Essenssymbole wurden entfernt.
+
+[Bugfix] Biernachschub für betriebene Bars
+  Ein Widerspruch bei der Materialfreigabe, der Bierlieferungen an betriebene Bars verhindern konnte, wurde korrigiert.
+
+[Bugfix] Transportausrüstung und Lager
+  Blockierte Transportausrüstung nach dem Tod eines Zwerges und unsichtbare eingelagerte Schubkarren wurden korrigiert. Lagerreservierungen und unerreichbare Abholaufträge wurden zuverlässiger behandelt.
+
+[Bugfix] Wohnzimmerreservierungen und Aktivitätsabschluss
+  Gültige Plätze, Platzwechsel und tatsächlich ausgeführte Wohnzimmeraktivitäten wurden korrekt berücksichtigt. Bei unterbrochenen Besuchen wurden nicht mehr fremde Reservierungen freigegeben.
+
+[Bugfix] Badankunft und Laufwegrückmeldungen
+  Gültige Anlaufwege zum Bad wurden nicht mehr als Fehler gewertet. Reservierungen und Reinigungsaktionen wurden nach Ankunft oder Unterbrechung korrekt behandelt.
+
+[Bugfix] Gesprächsgruppen wurden nicht mehr unnötig aufgelöst
+  Verließ ein Zwerg eine Gesprächsgruppe, konnten sich die übrigen Teilnehmer weiter unterhalten, statt alle das Gespräch beenden zu müssen.
+
+[Bugfix] Disco-Tanzentscheidungen und Platzverwaltung
+  Die Anwesenheit eines Discjockeys senkte nicht mehr die Tanzwahrscheinlichkeit. Tanz- und Anlehnplätze wurden zuverlässiger reserviert und freigegeben.
+
+[Bugfix] Bowlingbahn und Zuschauersteuerung
+  Ungültige Bahnreservierungen und verwaiste Spielerplätze wurden bereinigt, ohne gültige Gäste zu verdrängen.
+
+[Bugfix] Fitnessstudio-Platzverwaltung
+  Fehlerhafte Stationsindizes und hängenbleibende Trainingsreservierungen wurden korrigiert; abgeschlossene Übungsfolgen wurden gezählt.
+
+[Bugfix] Sichtbarkeit nach einem Bordellbettbesuch
+  Durch ein geschlossenes Bordellbett ausgeblendete Zwerge wurden nach Abschluss oder Abbruch wieder sichtbar gemacht, auch wenn die reguläre Abschlussroutine übersprungen wurde.
+
+[Bugfix] Reservierungen in Bar und Theater
+  Veraltete Gästebelegungen, nicht verfügbare Plätze, fehlende Darsteller und unterbrochene Ankünfte wurden zuverlässiger behandelt.
+
+[Bugfix] Stabile Barkeeper-Zuweisung und normale Arbeitsprioritäten
+  Geeignete Barkeeper werden vor der Prüfung ihrer Leerlaufzeit bewertet. Das verhindert unnötige Personalwechsel, ohne Arbeitskräfte dauerhaft an eine leere Bar zu binden; zwischen Arbeitsrunden können andere Aufgaben zugewiesen werden.
+
+[Bugfix] Zuverlässige Bierübergabe an Gäste
+  Beim Ausschenken werden vorgesehener Gast und Sitzplatz geprüft, damit kein nachrückender Gast das falsche Bier erhält. Der während der Entwicklung eingeführte Animationsfreeze wurde behoben.
+
+[Bugfix] Optionale Diagnoseausgabe
+  Ältere Bar-Diagnosen erzeugen bei deaktivierter Diagnose keine Logdatei mehr.
+
+NEW FEATURES – NEUE FUNKTIONEN
+------------------------------------------------------------
+[New Feature] Unterhaltungsvielfalt
+  Die Vielfalt wurde anhand der letzten sechs erfolgreichen Besuche der fünf Unterhaltungsgebäudearten bewertet. Lieblingsarten zählten stärker, und die Zivilisationsanforderungen stiegen schrittweise.
+
+[New Feature] Schutz frisch erwachsener Zwerge
+  Frisch erwachsene Zwerge erhielten vorübergehenden Schutz vor Moralabzügen, während sie ihre Freizeit- und Nahrungshistorie aufbauten.
+
+[New Feature] Flexibler Ablauf der Grundfreizeitaktivitäten
+  Gespräche, Wohnzimmer und Bäder wurden vor der Unterhaltung in wechselnder Reihenfolge priorisiert, sofern verfügbar. Wiederholt erfolglose Versuche blockierten die Freizeit nicht mehr dauerhaft.
+
+[New Feature] Zeitbegrenzung des ersten Gesprächs
+  Das erste tatsächliche Gespräch jeder Freizeitschicht wurde auf etwa 30 Spielsekunden begrenzt. Folgegespräche blieben ohne Zeitobergrenze.
+
+[New Feature] Eigenständige lokale Barsteuerung
+  Bars besitzen eine eigene Steuerung für Arbeits- und Bierlieferungsaufträge, ohne RevisedPlanner vorauszusetzen oder die Originalsteuerung anderer Arbeitsplätze zu ersetzen. Die Nachschubschwelle bleibt unverändert.
+
+[New Feature] Abschluss von Mahlzeiten, Bier und Theaterreaktionen
+  Zwerge beenden aufgenommene Mahlzeiten und Zuschauerreaktionen (neun Animationen pro Vorstellung). Barbesuche sind ab Auswahl für eine konkrete Ausschankrunde über Zubereitung, Übergabe und alle drei Trinkanimationen geschützt. Bloßes Warten ist nicht geschützt; echte Notfälle haben weiterhin Vorrang.
+
+[New Feature] Vier geschützte Disco-Tanzzyklen
+  Nach tatsächlichem Tanzbeginn führten Zwerge mindestens vier Tanzzyklen aus, sofern kein Notfall eintrat oder das Gebäude unbrauchbar wurde. Bis zu sechs blieben möglich.
+
+[New Feature] Geschützter Schlaf und Vorrang bei kritischem Hunger
+  Schlafende Zwerge durften sich während der Freizeit normalerweise auf mindestens 60 Wachheitspunkte erholen; kritischer Hunger und medizinische Notfälle konnten den Schlaf unterbrechen. Am Freizeitende wachten sie regulär auf.
+
+IMPROVEMENTS – VERBESSERTE LOGIK UND BALANCE
+------------------------------------------------------------
+[Improvement] Verbesserte Balance von Lieblingsaktivitäten und Fähigkeiten
+  Lieblingsunterhaltung richtete sich nach gewichteten Fähigkeiten statt allein nach der höchsten Erfahrung. Die maximale Steinarbeitserfahrung wurde auf 85 Punkte gesenkt.
+
+[Improvement] Verbesserte Moralbalance
+  Die Anforderungen und Moralzuwächse bei Essen, Schlaf, Wohnzimmer, Bad und Unterhaltung wurden neu ausbalanciert, insbesondere für fortgeschrittene Siedlungen.
+
+[Improvement] Verbesserte Balance von Wohnzimmer- und Badqualität
+  Die Wohnzimmerqualität sank bei längerer Nichtnutzung; die Badqualität hing nach einer Karenzzeit von der Verschmutzung ab, statt geringe Verschmutzung sofort zu bestrafen.
+
+[Improvement] Verbesserte Badwarteschlangen und Reinigung
+  Alle drei Badarten erhielten nahe, variierte Wartepositionen, geordnete Aufnahme und bei Bedarf eine zweite Reinigungsaktion.
+
+[Improvement] Verbesserte Bestell- und Bedienlogik der Bar
+  Bars koordinierten Gruppen von bis zu vier Gästen, sammelten Bestellungen und bedienten effizienter unter Berücksichtigung der Serviceerfahrung.
+
+[Improvement] Kein zweites Bier ab 90 Prozent Moral
+  Nach dem ersten Bier bestellen Zwerge mit mindestens 90 Prozent Moral kein weiteres Bier mehr. Das erste Bier und bereits aufgegebene Bestellungen bleiben unberührt; die Gruppenbedienung wartet nicht mehr auf solche unnötigen Bestellungen.
+
+[Improvement] Verbesserte Theaterwartezeit und Teilnahme
+  Theaterbesucher konnten freie Sitze direkt einnehmen und warteten bis zu etwa 60 Sekunden auf eine ausbleibende Vorstellung. Die Personalbesetzung blieb Aufgabe des Spielers.
+
+[Improvement] Verbesserte Schlafzugangslogik
+  Zwerge mit mehr als 92 Wachheitspunkten begannen keinen neuen Schlafstättenbesuch mehr. Bereits schlafende Zwerge konnten sich weiterhin vollständig erholen.
+
+INSTALLATION UND KOMPATIBILITÄT
+- Spielstände sichern. Die alte MoralOverhaul-Installation im ModManager ersetzen, auch wenn sie ebenfalls 1.0 heißt. RevisedMorale und RevisedPlanner nicht gleichzeitig damit aktivieren.
+- BugFix aktiviert lassen. ProductionStatistics ist eigenständig. MoralOverhaul setzt keine vorherige Nutzung von RevisedPlanner voraus.
+- Für eine saubere Ausgangsbasis ein neues Spiel beginnen. Die Migration beliebiger bestehender Original- oder Mod-Spielstände einschließlich alter Bars wurde nicht vollständig geprüft.
+
+OPTIONALE ENTWICKLUNGSDIAGNOSE
+- Standardmäßig deaktiviert. Zur Aktivierung eine leere Datei MoralOverhaul_DIAGNOSTICS_ON.txt im Spielordner oder dessen Data-Ordner anlegen. Zum Abschalten beide etwa vorhandenen Markierungen entfernen. Die Logdatei heißt MoralOverhaul_1.0_DIAG.txt; alte Logs vor Tests archivieren oder löschen.
+
+CREDITS
+Autor: Soutrain. Auf Basis von RevisedPlanner v0.2 von Salibantes. Dank an die DigglesMods-Community für BugFix und frühere Fehlerkorrekturen. Die ursprüngliche GNU-GPL-v3-Lizenz wurde beibehalten. ProductionStatistics ist ein eigenständiges Projekt.
